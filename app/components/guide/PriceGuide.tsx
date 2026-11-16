@@ -76,7 +76,7 @@ export function PriceGuide() {
               d="M12 2.5 4.5 20.5l7.5-3.2 7.5 3.2L12 2.5Z"
             />
           </svg>
-          Choose a studio
+          Find a studio
         </Link>
       </div>
     </section>

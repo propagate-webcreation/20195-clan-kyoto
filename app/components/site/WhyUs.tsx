@@ -31,7 +31,7 @@ const REASONS = [
     num: "05",
     en: "Card & E-Pay",
     subtitle: "Flexible payment options",
-    body: "Cards and electronic payments are accepted. Available payment brands vary by studio — check your preferred method before visiting.",
+    body: "Osaka and Kyoto accept Visa, Mastercard, AMEX and electronic payments. Available brands vary, so ask the studio before you visit.",
   },
 ];
 
@@ -109,19 +109,10 @@ export function WhyUs() {
 
             {/* payment badges row */}
             <div className="mt-12 sm:mt-14 flex flex-wrap items-center gap-3 sm:gap-4">
-              <p className="text-[10px] tracking-[0.28em] uppercase text-white/40 mr-2">
-                Pay how you usually pay —
+              <p className="mr-2 text-[10px] uppercase tracking-[0.18em] text-white/40 sm:tracking-[0.28em]">
+                Osaka and Kyoto —
               </p>
-              {[
-                "VISA",
-                "MASTERCARD",
-                "AMEX",
-                "APPLE PAY",
-                "GOOGLE PAY",
-                "PAYPAY",
-                "ALIPAY",
-                "WECHAT",
-              ].map((p) => (
+              {["VISA", "MASTERCARD", "AMEX"].map((p) => (
                 <span
                   key={p}
                   className="border border-white/15 px-3 py-1.5 text-[10px] sm:text-[11px] tracking-[0.18em] uppercase text-white/70"

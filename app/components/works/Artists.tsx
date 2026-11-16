@@ -31,7 +31,11 @@ export function Artists() {
               <div className="relative aspect-[4/5]">
                 <Image
                   src={s.artistImage}
-                  alt={`An artist at work in ${s.city}`}
+                  alt={
+                    s.id === "kyoto"
+                      ? "An artist tattooing a shoulder"
+                      : "Gloved hands preparing a tattoo machine"
+                  }
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover"

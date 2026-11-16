@@ -14,6 +14,7 @@ const WORKS = [
     motif: "Dragon",
     number: "01",
     studios: ["osaka", "kyoto"],
+    alt: "A Japanese dragon tattoo",
     description:
       "A dragon drawn along the curve of the skin. Size and placement are decided with the studio.",
   },
@@ -23,6 +24,7 @@ const WORKS = [
     motif: "Sakura",
     number: "02",
     studios: ["osaka", "kyoto"],
+    alt: "A cherry-blossom tattoo",
     description:
       "From a single blossom to a wider composition. Fine line and open space, kept on the skin.",
   },
@@ -32,6 +34,7 @@ const WORKS = [
     motif: "Wave",
     number: "03",
     studios: ["osaka", "kyoto"],
+    alt: "A Japanese wave tattoo",
     description:
       "The swell of a wave in black and grey, placed along the line of the body.",
   },
@@ -41,6 +44,7 @@ const WORKS = [
     motif: "Kanji",
     number: "04",
     studios: ["osaka", "kyoto"],
+    alt: "A single kanji tattoo",
     description:
       "A word you want to keep, set in one character. Meaning and lettering are decided together.",
   },
@@ -50,6 +54,7 @@ const WORKS = [
     motif: "Tiger",
     number: "05",
     studios: ["osaka", "kyoto"],
+    alt: "A Japanese tiger tattoo",
     description:
       "A tiger in motion. Tell the studio the size and the mood you want.",
   },
@@ -59,6 +64,7 @@ const WORKS = [
     motif: "Hannya",
     number: "06",
     studios: ["osaka", "kyoto"],
+    alt: "A hannya mask tattoo",
     description:
       "A traditional Japanese mask, drawn with line and shadow.",
   },
@@ -71,11 +77,11 @@ export function Gallery({ compact = false }: { compact?: boolean }) {
     ? [WORKS[0], WORKS[1], WORKS[2]]
     : WORKS.filter((w) => filter === "all" || w.studios.includes(filter));
   const layout = [
-    "col-span-7 lg:col-span-4",
-    "col-span-5 lg:col-span-3 lg:mt-24",
+    "col-span-12 sm:col-span-7 lg:col-span-4",
+    "col-span-12 sm:col-span-5 lg:col-span-3 lg:mt-24",
     "col-span-12 sm:col-span-7 lg:col-span-5",
-    "col-span-6 lg:col-span-4 lg:mt-12",
-    "col-span-6 lg:col-span-5",
+    "col-span-12 sm:col-span-6 lg:col-span-4 lg:mt-12",
+    "col-span-12 sm:col-span-6 lg:col-span-5",
     "col-span-12 lg:col-span-3 lg:mt-24",
   ];
   return (
@@ -94,10 +100,10 @@ export function Gallery({ compact = false }: { compact?: boolean }) {
             <span className="text-[#c8102e]">JAPAN.</span>
           </SectionHeading>
           <div>
-            <p className="text-white/65 text-base leading-[1.9]">
-              Explore Japanese motifs and find a starting point for your own
-              design. Choose a piece to ask about the same motif. Ask each
-              studio for its latest work and who is working that day.
+            <p className="text-left text-[14px] leading-relaxed text-white/65 md:text-[16px]">
+              Japanese souvenir tattoos: sakura, dragon, wave, kanji, tiger and
+              hannya. Choose a motif, then ask the studio who is working that
+              day. No appointment needed.
             </p>
           </div>
         </div>
@@ -138,7 +144,7 @@ export function Gallery({ compact = false }: { compact?: boolean }) {
                 <div className="relative aspect-[3/4]">
                   <Image
                     src={w.src}
-                    alt={`${w.motif} motif for ${w.studios.map((id) => getCity(id)).join(" and ")}`}
+                    alt={w.alt}
                     fill
                     sizes="(max-width: 640px) 70vw, 40vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -189,7 +195,7 @@ export function Gallery({ compact = false }: { compact?: boolean }) {
             <div className="relative aspect-[3/4] max-h-[65vh]">
               <Image
                 src={selected.src}
-                alt={selected.motif}
+                alt={selected.alt}
                 fill
                 sizes="(max-width: 768px) 90vw, 45vw"
                 className="object-contain"
@@ -224,8 +230,4 @@ export function Gallery({ compact = false }: { compact?: boolean }) {
       </ImageDialog>
     </section>
   );
-}
-
-function getCity(id: string) {
-  return STUDIOS.find((s) => s.id === id)?.city ?? id;
 }

@@ -41,7 +41,7 @@ export function VisitGuide() {
             <div className="relative aspect-[4/5] mt-10">
               <Image
                 src="/images/artist-hands.webp"
-                alt="A tattoo session in progress"
+                alt="Gloved hands preparing a tattoo machine"
                 fill
                 sizes="(max-width: 1024px) 100vw, 45vw"
                 className="object-cover"
@@ -100,7 +100,7 @@ const QUESTIONS = [
   ],
   [
     "Can I have my consultation in English?",
-    "Osaka and Kyoto can consult in English and Japanese. Language support for Shibuya and Shinjuku will be added when it is confirmed.",
+    "Osaka and Kyoto can consult in English and Japanese.",
   ],
   [
     "Can I bring a reference or ask for a custom design?",
@@ -108,7 +108,7 @@ const QUESTIONS = [
   ],
   [
     "Which payment methods are accepted?",
-    "Osaka and Kyoto accept cards and electronic payments. Available brands vary. Payment methods for Shibuya and Shinjuku will be added when they are confirmed.",
+    "Osaka and Kyoto accept cards and electronic payments. Available brands vary.",
   ],
   [
     "Can my tattoo be finished in one visit?",
@@ -116,7 +116,7 @@ const QUESTIONS = [
   ],
   [
     "Are there age requirements?",
-    "Osaka and Kyoto do not tattoo anyone under 18. Age requirements for Shibuya and Shinjuku are not published on this page.",
+    "Osaka and Kyoto do not tattoo anyone under 18.",
   ],
 ];
 

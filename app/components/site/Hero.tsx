@@ -10,25 +10,24 @@ export function Hero() {
   const contentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (window.innerWidth >= 768) return;
-    const height = `${Math.max(window.innerHeight, 500)}px`;
-    if (sectionRef.current) sectionRef.current.style.minHeight = height;
-    if (contentRef.current) contentRef.current.style.minHeight = height;
+    if (window.innerWidth >= 768 || !sectionRef.current) return;
+    sectionRef.current.style.minHeight = `${Math.max(window.innerHeight, 500)}px`;
   }, []);
 
   return (
     <section
       ref={sectionRef}
       id="top"
-      className="relative min-h-[500px] md:min-h-screen w-full overflow-hidden bg-[#0a0a0a] text-white"
+      className="relative flex min-h-[500px] w-full flex-col overflow-hidden bg-[#0a0a0a] text-white md:min-h-screen"
     >
       {/* Background image — main subject */}
       <div className="absolute inset-0 z-0">
         <Image
           src="/images/hero-kyoto.webp"
-          alt="Close-up of a Japanese-motif tattoo with cherry blossom"
+          alt="A cherry-blossom tattoo on a shoulder, with a torii behind"
           fill
           priority
+          quality={60}
           sizes="100vw"
           className="object-cover object-center scale-105"
         />
@@ -46,21 +45,21 @@ export function Hero() {
       />
 
       {/* meta corner top-left */}
-      <div className="absolute top-28 sm:top-28 left-5 sm:left-8 z-20 text-[10px] sm:text-[11px] tracking-[0.24em] uppercase text-white/70 leading-relaxed">
-        <p>OSAKA · KYOTO · SHIBUYA · SHINJUKU</p>
-        <p className="mt-1">Walk-in Tattoo Studio · Japan</p>
+      <div className="absolute top-24 left-5 z-20 max-w-[68%] text-[10px] uppercase leading-relaxed tracking-[0.12em] text-white/70 sm:top-28 sm:left-8 sm:max-w-none sm:text-[11px] sm:tracking-[0.24em]">
+        <p>Osaka · Kyoto · Shibuya · Shinjuku</p>
+        <p className="mt-1">Walk-in tattoo studio · Japan</p>
       </div>
 
       {/* meta corner top-right */}
-      <div className="absolute top-[164px] sm:top-28 right-5 sm:right-8 lg:right-16 z-20 text-[10px] sm:text-[11px] tracking-[0.24em] uppercase text-white/70 text-right leading-relaxed">
-        <p>Choose a studio.</p>
+      <div className="absolute top-24 right-5 z-20 hidden max-w-[42%] text-right text-[10px] uppercase leading-relaxed tracking-[0.12em] text-white/70 sm:block sm:top-28 sm:right-8 sm:max-w-none sm:text-[11px] sm:tracking-[0.24em] lg:right-16">
+        <p>No appointment needed</p>
         <p className="mt-1">Japanese motifs · English welcome</p>
       </div>
 
       {/* main headline — bottom-anchored */}
       <div
         ref={contentRef}
-        className="relative z-10 min-h-[700px] md:min-h-screen flex flex-col justify-end pt-64 pb-20 sm:pb-28 px-5 sm:px-8 max-w-[1600px] mx-auto"
+        className="relative z-10 mx-auto flex w-full max-w-[1600px] flex-1 flex-col justify-end px-5 pb-8 pt-36 sm:px-8 sm:pb-16 sm:pt-48 md:min-h-screen md:pb-28 md:pt-64"
       >
         <div className="grid grid-cols-12 gap-y-6">
           <div className="col-span-12 lg:col-span-9">
@@ -70,19 +69,19 @@ export function Hero() {
               transition={{ duration: 1.2, ease: [0.25, 0.46, 0.45, 0.94] }}
               className="overflow-hidden"
             >
-              <p className="text-[11px] sm:text-xs tracking-[0.32em] uppercase text-[#c8102e] mb-3 sm:mb-4">
-                — Walk-in welcome / No appointment needed
+              <p className="mb-3 text-[11px] uppercase tracking-[0.22em] text-[#c8102e] sm:mb-4 sm:text-xs sm:tracking-[0.32em]">
+                No appointment needed
               </p>
             </motion.div>
 
-            <h1 className="display text-white text-[clamp(3.4rem,11vw,11.5rem)] leading-[0.84] tracking-[-0.02em]">
+            <h1 className="display text-[clamp(3.2rem,12vw,11.5rem)] leading-[0.84] tracking-[-0.02em] text-white">
               <motion.span
                 initial={{ opacity: 0, y: 80 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1.0, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
                 className="block"
               >
-                TATTOO
+                WALK IN
               </motion.span>
               <motion.span
                 initial={{ opacity: 0, y: 80 }}
@@ -90,48 +89,38 @@ export function Hero() {
                 transition={{ duration: 1.0, delay: 0.30, ease: [0.22, 1, 0.36, 1] }}
                 className="block"
               >
-                IN <span className="text-[#c8102e]">KANSAI</span>,
-              </motion.span>
-              <motion.span
-                initial={{ opacity: 0, y: 80 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1.0, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                className="block"
-              >
-                MADE IN JAPAN.
+                TODAY<span className="text-[#c8102e]">.</span>
               </motion.span>
             </h1>
+            <p className="mt-4 max-w-xl text-left text-[14px] font-bold leading-relaxed tracking-[0.04em] text-white md:text-[20px]">
+              Get tattooed in Japan today
+            </p>
           </div>
 
-          <div className="col-span-12 lg:col-span-3 flex flex-col justify-end gap-6 items-start">
+          <div className="col-span-12 flex flex-col items-start justify-end gap-6 lg:col-span-3">
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.7 }}
-              className="text-sm sm:text-base text-white/80 leading-[1.9] tracking-[0.04em] max-w-xs"
+              className="max-w-xs text-left text-[13px] leading-relaxed text-white/80 md:text-[16px]"
             >
-              A Japanese tattoo, kept for the rest of the trip.
-              <br />
-              <span className="text-white/70 text-[13px] tracking-[0.04em] md:text-[14px]">
-                Osaka, Kyoto and Shibuya. Shinjuku is scheduled to open on 15
-                November 2026.
-              </span>
+              Osaka, Kyoto, Shibuya and Shinjuku. Open 11:00–21:00. Walk in for a Japanese souvenir tattoo.
             </motion.p>
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.85 }}
-              className="flex flex-wrap items-center gap-3"
+              className="flex w-full flex-wrap items-center gap-3"
             >
-              <Link href="#stores" className="btn-square btn-blood min-h-12 font-bold">
+              <Link href="#stores" className="btn-square btn-blood min-h-12 w-full justify-center font-bold sm:w-auto">
                 <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true">
                   <path
                     fill="currentColor"
                     d="M12 2.5 4.5 20.5l7.5-3.2 7.5 3.2L12 2.5Z"
                   />
                 </svg>
-                Choose a studio
+                Find a studio
               </Link>
             </motion.div>
           </div>
@@ -142,14 +131,14 @@ export function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.2, duration: 0.6 }}
-          className="mt-8 sm:mt-12 flex items-end justify-between gap-3 min-w-0 text-[10px] sm:text-[11px] tracking-[0.24em] uppercase text-white/50"
+          className="mt-8 flex min-w-0 flex-wrap items-end justify-between gap-3 text-[10px] uppercase tracking-[0.12em] text-white/50 sm:mt-12 sm:text-[11px] sm:tracking-[0.24em]"
         >
-          <div className="flex items-center gap-3 shrink-0">
-            <span className="block w-8 sm:w-12 h-px bg-white/40" />
+          <div className="flex shrink-0 items-center gap-3">
+            <span className="block h-px w-8 bg-white/40 sm:w-12" />
             <span>Scroll</span>
           </div>
-          <p className="text-right text-[9px] sm:text-[10px] leading-tight min-w-0">
-            Osaka / Kyoto / Shibuya / Shinjuku — Japan
+          <p className="min-w-0 text-left leading-tight sm:text-right">
+            Osaka / Kyoto / Shibuya / Shinjuku
           </p>
         </motion.div>
       </div>

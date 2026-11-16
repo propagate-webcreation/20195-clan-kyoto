@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { NAVIGATION } from "../../config/studios";
 import { STORE_GUIDE } from "../../config/store-guide";
+import { DirectionsLink } from "./DirectionsLink";
 import { SocialIcon } from "./SocialIcon";
 
 export function SiteFooter() {
@@ -25,9 +26,9 @@ export function SiteFooter() {
       <div className="site-width py-14 sm:py-20 grid grid-cols-2 lg:grid-cols-12 gap-x-8 gap-y-12">
         <div className="col-span-2 lg:col-span-4">
           <p className="eyebrow text-white/45 mb-5">— Our studios</p>
-          <p className="text-[14px] leading-relaxed max-w-sm md:text-[16px]">
-            Osaka, Kyoto and Shibuya are open for walk-ins. Contact the studio
-            you want to visit.
+          <p className="max-w-sm text-left text-[14px] leading-relaxed md:text-[16px]">
+            Find a studio in Osaka, Kyoto, Shibuya or Shinjuku, then open
+            directions. No appointment needed.
           </p>
           <p className="text-[14px] leading-relaxed text-white/75 mt-5 md:text-[16px]">
             Shinjuku is scheduled to open on 15 November 2026.
@@ -60,6 +61,11 @@ export function SiteFooter() {
                   <p className="mt-2 text-[14px] leading-relaxed text-white/75">
                     {store.opening}
                   </p>
+                ) : null}
+                {store.mapUrl ? (
+                  <div className="mt-3">
+                    <DirectionsLink href={store.mapUrl} />
+                  </div>
                 ) : null}
                 <div className="mt-2 flex flex-col gap-2">
                   {store.contacts.map((contact) => (

@@ -3,6 +3,7 @@
 import { useState, useRef, type FormEvent } from "react";
 import { MOTIFS, SIZES } from "../../config/studios";
 import { STORE_GUIDE, type StoreProfile } from "../../config/store-guide";
+import { DirectionsLink } from "../shared/DirectionsLink";
 import { SectionHeading, SectionRail } from "../shared/Editorial";
 import { SocialIcon } from "../shared/SocialIcon";
 
@@ -94,11 +95,10 @@ export function ConsultationForm({
             <br />
             <span className="text-white/35">OUR INK.</span>
           </SectionHeading>
-          <p className="text-white/65 text-base leading-[2] mt-8">
-            Choose a studio, a design and a size, then review the message
-            before you send it in that studio’s chat. A booking is confirmed
-            only after the studio replies. You can attach a reference image in
-            the chat.
+          <p className="mt-8 text-left text-[14px] leading-relaxed text-white/65 md:text-[16px]">
+            Choose a studio, a design and a size, then review the note. Where a
+            chat link is listed, send it there. You can also walk in. Open
+            11:00–21:00. No appointment needed.
           </p>
         </div>
         <div>
@@ -252,12 +252,12 @@ export function ConsultationForm({
                   {chat ? ` · ${chat.channel}` : ""}
                 </p>
                 <h3 className="text-xl">Check it, then send it</h3>
-                <p className="text-white/60 text-sm leading-[1.9] mt-4">
+                <p className="mt-4 text-left text-[14px] leading-relaxed text-white/60 md:text-[16px]">
                   {chat?.channel === "WhatsApp"
                     ? "Your message is added to WhatsApp. Read it before you send."
                     : chat
                       ? `Copy the message, open ${chat.channel}, and paste it into the chat.`
-                      : "A contact link will be added here when it is confirmed. You can copy the message for now."}
+                      : "This studio has no message link on this page. Copy the note for your visit, or open directions."}
                 </p>
                 <textarea
                   ref={textRef}
@@ -285,6 +285,9 @@ export function ConsultationForm({
                       Open {chat.channel} ↗
                     </a>
                   ) : null}
+                  {studio.mapUrl ? (
+                    <DirectionsLink href={studio.mapUrl} className="sm:w-auto" />
+                  ) : null}
                 </div>
                 <p
                   className="text-sm text-white/70 leading-[1.9] mt-4"
@@ -292,8 +295,10 @@ export function ConsultationForm({
                 >
                   {copyStatus}
                 </p>
-                <p className="text-xs text-white/50 leading-[1.9] mt-4">
-                  Not sent yet. Send it in the chat app.
+                <p className="mt-4 text-left text-[13px] leading-relaxed text-white/50 md:text-[14px]">
+                  {chat
+                    ? "Not sent yet. Send it in the chat app."
+                    : "Not sent yet. This note stays on this page until you copy it."}
                 </p>
               </div>
             )}
@@ -329,31 +334,26 @@ export function DirectContacts() {
               <p className="mt-4 text-[14px] leading-relaxed text-white/55 md:text-[16px]">
                 {s.hours}
               </p>
-              <p className="mt-3 text-[14px] leading-relaxed text-white/55 md:text-[16px]">
-                {s.hoursNote}
-              </p>
-              {s.contacts.length > 0 ? (
-                <div className="mt-6 flex flex-col items-start gap-3">
-                  {s.contacts.map((contact) => (
-                    <a
-                      key={contact.href}
-                      href={contact.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-square"
-                    >
-                      <SocialIcon channel={contact.channel} />
-                      {contact.label}
-                    </a>
-                  ))}
-                </div>
-              ) : (
-                <p className="mt-6 text-[14px] leading-relaxed text-white/75 md:text-[16px]">
-                  {s.opening
-                    ? "Contact details will be added with the opening information."
-                    : "Contact details will be added when they are confirmed."}
+              {s.hoursNote ? (
+                <p className="mt-3 text-[14px] leading-relaxed text-white/55 md:text-[16px]">
+                  {s.hoursNote}
                 </p>
-              )}
+              ) : null}
+              <div className="mt-6 flex flex-col items-stretch gap-3 sm:items-start">
+                {s.mapUrl ? <DirectionsLink href={s.mapUrl} /> : null}
+                {s.contacts.map((contact) => (
+                  <a
+                    key={contact.href}
+                    href={contact.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-square"
+                  >
+                    <SocialIcon channel={contact.channel} />
+                    {contact.label}
+                  </a>
+                ))}
+              </div>
             </article>
           ))}
         </div>

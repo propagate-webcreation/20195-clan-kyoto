@@ -29,17 +29,27 @@ const notoSansJP = Noto_Sans_JP({
   display: "swap",
 });
 
+const siteTitle =
+  "Walk-in tattoo in Japan today | Osaka, Kyoto, Shibuya, Shinjuku";
+const siteDescription =
+  "No appointment needed. Get tattooed in Japan today at walk-in studios in Osaka, Kyoto, Shibuya and Shinjuku. Japanese souvenir tattoos. Open 11:00–21:00.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://kyoto-walkin-tattoo-studio.com"),
   title: {
-    default:
-      "Tattoo studios in Osaka, Kyoto, Shibuya and Shinjuku | WALK-IN TATTOO STUDIO JAPAN",
+    default: siteTitle,
     template: "%s | WALK-IN TATTOO STUDIO JAPAN",
   },
-  description:
-    "Walk-in tattoo studios in Osaka, Kyoto, Shibuya and Shinjuku. Shinjuku is scheduled to open on 15 November 2026. Open 11:00–21:00. Menu prices include tax.",
+  description: siteDescription,
   alternates: {
     canonical: "/",
+  },
+  openGraph: {
+    title: siteTitle,
+    description: siteDescription,
+    type: "website",
+    locale: "en_US",
+    url: "/",
   },
 };
 

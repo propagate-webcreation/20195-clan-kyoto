@@ -20,9 +20,11 @@ export type StoreProfile = {
   address: string;
   mapUrl: string;
   description: string;
+  summary: string;
   services: string[];
   hero: string;
-  heroNote?: string;
+  imageAlt: string;
+  photoConfirmed: boolean;
   logo: string;
   contacts: StoreContact[];
   opening: string;
@@ -58,6 +60,7 @@ export const STORE_GUIDE: StoreProfile[] = [
     address: "The exact address is sent by WhatsApp or Instagram DM.",
     mapUrl: "",
     description: osaka.description,
+    summary: "No appointment needed. Walk in for a tattoo in Osaka today.",
     services: [
       "Walk-ins are welcome",
       "Private booths, with Japanese artists on duty daily",
@@ -67,6 +70,8 @@ export const STORE_GUIDE: StoreProfile[] = [
       osaka.payments,
     ],
     hero: osaka.hero,
+    imageAlt: "A Japanese dragon tattoo on a forearm",
+    photoConfirmed: true,
     logo: "/images/logo.jpg",
     contacts: [
       {
@@ -94,6 +99,8 @@ export const STORE_GUIDE: StoreProfile[] = [
     address: kyoto.address,
     mapUrl: KYOTO_MAP,
     description: kyoto.description,
+    summary:
+      "No appointment needed. A Japanese souvenir tattoo in Kyoto, the same day.",
     services: [
       "Three booths, with Japanese artists on duty daily",
       "Japanese motifs, including sakura, dragon, wave and kanji",
@@ -102,6 +109,8 @@ export const STORE_GUIDE: StoreProfile[] = [
       kyoto.payments,
     ],
     hero: kyoto.hero,
+    imageAlt: "A cherry-blossom tattoo on a shoulder, with a torii behind",
+    photoConfirmed: true,
     logo: "/images/studio-logo.png",
     contacts: [
       {
@@ -125,10 +134,12 @@ export const STORE_GUIDE: StoreProfile[] = [
       "Gloria Miyamasuzaka 303, 1-8-5 Shibuya, Shibuya-ku, Tokyo 150-0002",
     mapUrl: SHIBUYA_MAP,
     description: "WALK-IN TATTOO STUDIO in Shibuya.",
+    summary: "No appointment needed. Walk in for a tattoo in Shibuya today.",
     services: [],
     hero: "/images/shibuya-studio-v8.webp",
-    heroNote: "This photo is a placeholder.",
-    logo: "",
+    imageAlt: "A tattoo chair and a dragon drawing in the Shibuya studio",
+    photoConfirmed: true,
+    logo: "/images/shibuya-logo.jpg",
     contacts: [],
     opening: "",
   },
@@ -145,10 +156,12 @@ export const STORE_GUIDE: StoreProfile[] = [
       "2F, 大喜ビル, 2-45-7 Kabukicho, Shinjuku-ku, Tokyo 160-0021",
     mapUrl: SHINJUKU_MAP,
     description: "",
+    summary: "A walk-in tattoo studio in Shinjuku. No appointment needed.",
     services: [],
     hero: "/images/shinjuku-studio.webp",
-    heroNote: "This photo is a placeholder.",
-    logo: "",
+    imageAlt: "A tattoo chair beside a window in the Shinjuku studio",
+    photoConfirmed: true,
+    logo: "/images/shinjuku-logo.jpg",
     contacts: [
       {
         channel: "Instagram",

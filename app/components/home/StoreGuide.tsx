@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { STORE_GUIDE, type ContactChannel } from "../../config/store-guide";
+import { DirectionsLink } from "../shared/DirectionsLink";
 import { SocialIcon } from "../shared/SocialIcon";
 
 const contactClass: Record<ContactChannel, string> = {
@@ -35,44 +36,31 @@ export function StoreGuide() {
         <section
           key={store.id}
           id={store.id}
-          aria-label={store.name}
+          aria-label={store.name || `Walk-in tattoo studio in ${store.nav}`}
           className={`scroll-mt-[140px] py-[50px] md:scroll-mt-[156px] md:py-[100px] ${index % 2 === 0 ? "bg-[#0a0a0a]" : "bg-[#111111]"}`}
         >
-          <div className="site-width grid items-start gap-10 md:grid-cols-2 md:gap-16">
-            <div className="order-2 min-w-0 md:order-1">
-              {store.hero ? (
-                <>
-                  <div className="relative aspect-[4/5] w-full">
-                    <Image
-                      src={store.hero}
-                      alt={`${store.city} studio interior`}
-                      fill
-                      sizes="(min-width: 768px) 50vw, 100vw"
-                      className="object-cover"
-                    />
-                  </div>
-                  {store.heroNote ? (
-                    <p className="mt-3 text-[13px] leading-relaxed text-white/60 md:text-[14px]">
-                      {store.heroNote}
-                    </p>
-                  ) : null}
-                </>
-              ) : (
-                <div className="flex aspect-[4/5] w-full items-end border border-white/15 bg-[#161616] p-6">
-                  <p className="text-[14px] leading-relaxed text-white/80 md:text-[16px]">
-                    {store.opening
-                      ? "A photo will be added when it is provided."
-                      : "A photo will be added when it is provided."}
-                  </p>
+          <div
+            className={`site-width grid items-start gap-10 ${store.photoConfirmed ? "md:grid-cols-2 md:gap-16" : ""}`}
+          >
+            {store.photoConfirmed && store.hero ? (
+              <div className="order-2 min-w-0 md:order-1">
+                <div className="relative aspect-[4/5] w-full max-w-full">
+                  <Image
+                    src={store.hero}
+                    alt={store.imageAlt}
+                    fill
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    className="object-cover"
+                  />
                 </div>
-              )}
-            </div>
+              </div>
+            ) : null}
 
             <div className="order-1 min-w-0 md:order-2">
               {store.logo ? (
                 <Image
                   src={store.logo}
-                  alt={`${store.city} logo`}
+                  alt={`${store.nav} walk-in tattoo studio logo`}
                   width={280}
                   height={280}
                   className="mb-6 h-auto w-[140px] md:w-[180px]"
@@ -82,6 +70,9 @@ export function StoreGuide() {
                 {store.city}
                 <span className="text-[#c8102e]">.</span>
               </h2>
+              <p className="mt-4 max-w-xl text-left text-[14px] leading-relaxed text-white/85 md:text-[16px]">
+                {store.summary}
+              </p>
               {store.name ? (
                 <p className="mt-4 text-[16px] font-bold leading-snug text-white md:text-[20px]">
                   {store.name}
@@ -109,7 +100,7 @@ export function StoreGuide() {
                     Hours
                   </dt>
                   <dd className="mt-1 text-[14px] leading-relaxed text-white md:text-[16px]">
-                    {store.hours || "Hours will be posted when they are confirmed."}
+                    {store.hours}
                   </dd>
                   {store.hoursNote ? (
                     <dd className="mt-2 text-[14px] leading-relaxed text-white/75 md:text-[16px]">
@@ -132,22 +123,11 @@ export function StoreGuide() {
                     Address
                   </dt>
                   <dd className="mt-1 text-[14px] leading-relaxed text-white md:text-[16px]">
-                    {store.address || "The address will be posted when it is confirmed."}
+                    {store.address}
                     {store.mapUrl ? (
-                      <a
-                        href={store.mapUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 border border-white px-4 text-[13px] font-bold text-white md:w-fit md:text-[16px]"
-                      >
-                        <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true">
-                          <path
-                            fill="currentColor"
-                            d="M12 2.2c-3.9 0-7 3.1-7 7 0 5.2 7 12.6 7 12.6s7-7.4 7-12.6c0-3.9-3.1-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"
-                          />
-                        </svg>
-                        Directions
-                      </a>
+                      <div className="mt-4">
+                        <DirectionsLink href={store.mapUrl} />
+                      </div>
                     ) : null}
                   </dd>
                 </div>
@@ -168,13 +148,7 @@ export function StoreGuide() {
                     </a>
                   ))}
                 </div>
-              ) : (
-                <p className="mt-6 text-[14px] leading-relaxed text-white/75 md:text-[16px]">
-                  {store.opening
-                    ? "Contact details will be added with the opening information."
-                    : "Contact details will be added when they are confirmed."}
-                </p>
-              )}
+              ) : null}
 
               {store.description ? (
                 <p className="mt-8 text-left text-[14px] leading-relaxed text-white/85 md:text-[16px]">

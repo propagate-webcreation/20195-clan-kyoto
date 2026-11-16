@@ -19,7 +19,12 @@ function pageHref(page: number, tag?: string): string {
 
 export async function generateMetadata({ searchParams }: { searchParams: SP }): Promise<Metadata> {
   const { tag } = await searchParams;
-  return { title: tag ? `${tag} articles` : "Journal" };
+  return {
+    title: tag ? `${tag} articles` : "Journal",
+    description: tag
+      ? `Journal notes tagged ${tag}, from walk-in tattoo studios in Japan.`
+      : "Notes on walk-in tattoos in Japan, from studios in Osaka, Kyoto, Shibuya and Shinjuku.",
+  };
 }
 
 export default async function BlogIndexPage({ searchParams }: { searchParams: SP }) {
@@ -39,8 +44,8 @@ export default async function BlogIndexPage({ searchParams }: { searchParams: SP
         <h1 className="display text-[clamp(3rem,10vw,9rem)] leading-[0.9]">
           JOURNAL<span className="text-[#c8102e]">.</span>
         </h1>
-        <p className="text-white/60 text-sm mt-6 tracking-[0.04em]">
-          Notes from the studio.
+        <p className="mt-6 max-w-xl text-left text-[14px] leading-relaxed text-white/60 md:text-[16px]">
+          Notes on getting tattooed in Japan without an appointment.
         </p>
         {tag ? (
           <p className="mt-8 text-sm">

@@ -89,11 +89,11 @@ function HeaderContents({ pathname }: { pathname: string }) {
           </nav>
           <div className="flex items-center gap-4">
             <Link
-              href="/#contact"
-              className="hidden md:inline-flex items-center gap-2 border border-white text-white px-4 py-2 text-[11px] tracking-[0.15em] uppercase hover:bg-white hover:text-black transition-colors"
+              href="/#stores"
+              className="hidden min-h-11 items-center gap-2 border border-white px-4 py-2 text-[11px] uppercase tracking-[0.12em] text-white hover:bg-white hover:text-black md:inline-flex"
             >
-              Walk-in
-              <span className="block w-1.5 h-1.5 rounded-full bg-[#c8102e]" />
+              Find a studio
+              <span className="block h-1.5 w-1.5 rounded-full bg-[#c8102e]" />
             </Link>
             <button
               ref={buttonRef}
