@@ -1,3 +1,4 @@
+import { WinterCampaign } from "./components/home/WinterCampaign";
 import { Hero } from "./components/site/Hero";
 import { StoreGuide } from "./components/home/StoreGuide";
 import { Gallery } from "./components/works/Gallery";
@@ -39,6 +40,7 @@ export default async function Home({
 
   return (
     <>
+      <WinterCampaign />
       <Hero />
       <StoreGuide />
       <Gallery />
