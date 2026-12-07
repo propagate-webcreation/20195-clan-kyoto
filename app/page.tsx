@@ -40,8 +40,8 @@ export default async function Home({
 
   return (
     <>
-      <WinterCampaign />
       <Hero />
+      <WinterCampaign />
       <StoreGuide />
       <Gallery />
       <Artists />
