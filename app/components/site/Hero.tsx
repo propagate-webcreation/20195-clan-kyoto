@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { useEffect, useRef } from "react";
 
-export function Hero() {
+export function Hero({ campaign = false }: { campaign?: boolean }) {
   const sectionRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
 
@@ -44,14 +44,27 @@ export function Hero() {
            }}
       />
 
+      {/* 冬キャンペーンの帯（ヘッダーのすぐ下・押すとチラシの節へ。キャンペーン期間だけ出る） */}
+      {campaign && (
+        <Link
+          href="#winter-campaign"
+          className="absolute inset-x-0 top-[88px] z-30 flex min-h-11 items-center justify-center gap-x-3 bg-[#c8102e] px-3 py-2 text-center text-[15px] font-bold uppercase leading-tight tracking-[0.04em] text-white transition-colors hover:bg-[#a30d25] sm:text-[15px] sm:tracking-[0.14em] md:top-[100px]"
+        >
+          <span className="whitespace-nowrap">Winter Campaign</span>
+          <span aria-hidden="true" className="hidden h-3 w-px bg-white/60 sm:block" />
+          <span className="hidden whitespace-nowrap sm:inline">3+ People = 10% Off ↓</span>
+          <span className="whitespace-nowrap sm:hidden">10% Off ↓</span>
+        </Link>
+      )}
+
       {/* meta corner top-left */}
-      <div className="absolute top-24 left-5 z-20 max-w-[68%] text-[10px] uppercase leading-relaxed tracking-[0.12em] text-white/70 sm:top-28 sm:left-8 sm:max-w-none sm:text-[11px] sm:tracking-[0.24em]">
+      <div className={`absolute left-5 z-20 max-w-[68%] text-[10px] uppercase leading-relaxed tracking-[0.12em] text-white/70 sm:left-8 sm:max-w-none sm:text-[11px] sm:tracking-[0.24em] ${campaign ? "top-[148px] sm:top-[160px]" : "top-24 sm:top-28"}`}>
         <p>Osaka · Kyoto · Shibuya · Shinjuku</p>
         <p className="mt-1">Walk-in tattoo studio · Japan</p>
       </div>
 
       {/* meta corner top-right */}
-      <div className="absolute top-24 right-5 z-20 hidden max-w-[42%] text-right text-[10px] uppercase leading-relaxed tracking-[0.12em] text-white/70 sm:block sm:top-28 sm:right-8 sm:max-w-none sm:text-[11px] sm:tracking-[0.24em] lg:right-16">
+      <div className={`absolute right-5 z-20 hidden max-w-[42%] text-right text-[10px] uppercase leading-relaxed tracking-[0.12em] text-white/70 sm:block sm:right-8 sm:max-w-none sm:text-[11px] sm:tracking-[0.24em] lg:right-16 ${campaign ? "top-[148px] sm:top-[160px]" : "top-24 sm:top-28"}`}>
         <p>No appointment needed</p>
         <p className="mt-1">Japanese motifs · English welcome</p>
       </div>
