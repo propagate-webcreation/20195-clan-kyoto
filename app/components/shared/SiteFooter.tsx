@@ -106,7 +106,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-white/15">
         <div className="site-width py-9 text-center eyebrow text-white/55">
-          Made for travellers · Osaka / Kyoto / Shibuya / Shinjuku · Japan
+          Made for travellers · Osaka / Kyoto / Shibuya / Shinjuku · Japa<span className="tracking-normal">n</span>
         </div>
       </div>
       <div className="border-t border-white/10 site-width py-6 flex flex-wrap justify-between gap-3 text-[10px] tracking-[0.15em] uppercase text-white/40">

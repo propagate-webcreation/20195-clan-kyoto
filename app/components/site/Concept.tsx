@@ -70,7 +70,7 @@ export function Concept() {
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
             <ScrollReveal delay={0.1}>
               <p className="text-[10px] sm:text-[11px] tracking-[0.4em] uppercase text-[#c8102e] mb-5">
-                — 01 / Tradition
+                — 01 / Traditio<span className="tracking-normal">n</span>
               </p>
               <h3 className="display text-white text-[clamp(2.2rem,7vw,6rem)] leading-[0.92]">
                 Sakura. Dragon.
@@ -79,7 +79,7 @@ export function Concept() {
               </h3>
               <p className="text-white/85 text-sm sm:text-base mt-5 sm:mt-7 tracking-[0.05em] leading-[1.9] max-w-md mx-auto">
                 Japanese motifs carry their own meanings and stories — shared
-                with travellers from around the world.
+                with travellers from around the world<span className="tracking-normal">.</span>
               </p>
             </ScrollReveal>
           </div>

@@ -52,8 +52,10 @@ export function Hero({ campaign = false }: { campaign?: boolean }) {
         >
           <span className="whitespace-nowrap">Winter Campaign</span>
           <span aria-hidden="true" className="hidden h-3 w-px bg-white/60 sm:block" />
-          <span className="hidden whitespace-nowrap sm:inline">3+ People = 10% Off ↓</span>
-          <span className="whitespace-nowrap sm:hidden">10% Off ↓</span>
+          <span className="whitespace-nowrap">
+            <span className="hidden sm:inline">3+ People = </span>
+            10% Off <span className="tracking-normal">↓</span>
+          </span>
         </Link>
       )}
 

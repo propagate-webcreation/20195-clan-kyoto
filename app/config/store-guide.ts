@@ -1,4 +1,4 @@
-import { STUDIOS } from "./studios";
+import { STUDIOS, WHATSAPP_URL } from "./studios";
 
 export type ContactChannel = "Instagram" | "LINE" | "WhatsApp" | "TikTok";
 
@@ -41,6 +41,12 @@ function published(id: "osaka" | "kyoto") {
 const osaka = published("osaka");
 const kyoto = published("kyoto");
 
+const whatsapp: StoreContact = {
+  channel: "WhatsApp",
+  href: WHATSAPP_URL,
+  label: "Message on WhatsApp",
+};
+
 const KYOTO_MAP = "https://maps.app.goo.gl/dqEMfHR8qTAhAppv5";
 const SHINJUKU_MAP =
   "https://www.google.com/maps/search/?api=1&query=%E3%80%92160-0021%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E6%AD%8C%E8%88%9E%E4%BC%8E%E7%94%BA2%E4%B8%81%E7%9B%AE45-7%20%E5%A4%A7%E5%96%9C%E3%83%93%E3%83%AB2%E9%9A%8E";
@@ -79,11 +85,7 @@ export const STORE_GUIDE: StoreProfile[] = [
         href: osaka.instagram,
         label: "Message on Instagram",
       },
-      {
-        channel: "WhatsApp",
-        href: osaka.contact,
-        label: "Message on WhatsApp",
-      },
+      whatsapp,
     ],
     opening: "",
   },
@@ -115,9 +117,10 @@ export const STORE_GUIDE: StoreProfile[] = [
     contacts: [
       {
         channel: "Instagram",
-        href: kyoto.contact,
+        href: kyoto.instagram,
         label: "Message on Instagram",
       },
+      whatsapp,
     ],
     opening: "",
   },
@@ -140,7 +143,7 @@ export const STORE_GUIDE: StoreProfile[] = [
     imageAlt: "A tattoo chair and a dragon drawing in the Shibuya studio",
     photoConfirmed: true,
     logo: "/images/shibuya-logo.jpg",
-    contacts: [],
+    contacts: [whatsapp],
     opening: "",
   },
   {
@@ -168,6 +171,7 @@ export const STORE_GUIDE: StoreProfile[] = [
         href: "https://www.instagram.com/tokyo_shinjuku_walkin_tattoo",
         label: "Message on Instagram",
       },
+      whatsapp,
       {
         channel: "TikTok",
         href: "https://www.tiktok.com/@walkin.tattoo.shinjuku",

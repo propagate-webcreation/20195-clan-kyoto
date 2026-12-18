@@ -96,8 +96,8 @@ export function ConsultationForm({
             <span className="text-white/35">OUR INK.</span>
           </SectionHeading>
           <p className="mt-8 text-left text-[14px] leading-relaxed text-white/65 md:text-[16px]">
-            Choose a studio, a design and a size, then review the note. Where a
-            chat link is listed, send it there. You can also walk in. Open
+            Choose a studio, a design and a size, then review your message.
+            All four studios share one WhatsApp account. You can also walk in. Open
             11:00–21:00. No appointment needed.
           </p>
         </div>
@@ -253,11 +253,9 @@ export function ConsultationForm({
                 </p>
                 <h3 className="text-xl">Check it, then send it</h3>
                 <p className="mt-4 text-left text-[14px] leading-relaxed text-white/60 md:text-[16px]">
-                  {chat?.channel === "WhatsApp"
-                    ? "Your message is added to WhatsApp. Read it before you send."
-                    : chat
-                      ? `Copy the message, open ${chat.channel}, and paste it into the chat.`
-                      : "This studio has no message link on this page. Copy the note for your visit, or open directions."}
+                  {chat
+                    ? `Copy the message, open ${chat.channel}, and paste it into the chat.`
+                    : "This studio has no message link on this page. Copy the note for your visit, or open directions."}
                 </p>
                 <textarea
                   ref={textRef}
@@ -272,11 +270,7 @@ export function ConsultationForm({
                   </button>
                   {chat ? (
                     <a
-                      href={
-                        chat.channel === "WhatsApp"
-                          ? `${chat.href}?text=${encodeURIComponent(consultation)}`
-                          : chat.href
-                      }
+                      href={chat.href}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn-square btn-blood"

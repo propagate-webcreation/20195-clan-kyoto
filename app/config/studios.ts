@@ -10,6 +10,8 @@ export const NAVIGATION = [
 
 export type StudioId = "osaka" | "kyoto";
 
+export const WHATSAPP_URL = "https://wa.me/message/CTYEYFLRJ3HQO1";
+
 // Public information checked against the materials supplied on 2026-11-13.
 // Do not infer a street address for Osaka. Company and personal names stay unpublished.
 export const STUDIOS = [
@@ -43,7 +45,7 @@ export const STUDIOS = [
     artistEn:
       "Japanese artists are on duty daily. Talk with the studio about fine line or traditional Japanese work.",
     channel: "WhatsApp",
-    contact: "https://wa.me/818025184492",
+    contact: WHATSAPP_URL,
     instagram:
       "https://www.instagram.com/osaka_walkin_tattoo_studio?igsh=MTJ6Mm5ydDJ1Z3ViYg%3D%3D&utm_source=qr",
     source: "https://tattoo-studio-osaka.com/",
@@ -78,9 +80,8 @@ export const STUDIOS = [
       "Selected Japanese artists work daily, from one-point designs to Japanese motifs, with your travel plans in mind.",
     artistEn:
       "Selected Japanese artists work daily, from one-point designs to Japanese motifs, with your travel plans in mind.",
-    channel: "Instagram",
-    contact:
-      "https://www.instagram.com/kyoto_walkin_tattoo_studio?igsh=MTZuZGNyNWZhNHJsNw%3D%3D&utm_source=qr",
+    channel: "WhatsApp",
+    contact: WHATSAPP_URL,
     instagram:
       "https://www.instagram.com/kyoto_walkin_tattoo_studio?igsh=MTZuZGNyNWZhNHJsNw%3D%3D&utm_source=qr",
     source: "https://20195-clan-kyoto.vercel.app/",
