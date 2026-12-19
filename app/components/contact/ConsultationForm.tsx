@@ -6,6 +6,7 @@ import { STORE_GUIDE, type StoreProfile } from "../../config/store-guide";
 import { DirectionsLink } from "../shared/DirectionsLink";
 import { SectionHeading, SectionRail } from "../shared/Editorial";
 import { SocialIcon } from "../shared/SocialIcon";
+import { WhatsAppQr } from "../shared/WhatsAppQr";
 
 function primaryContact(store: StoreProfile) {
   return (
@@ -100,6 +101,7 @@ export function ConsultationForm({
             All four studios share one WhatsApp account. You can also walk in. Open
             11:00–21:00. No appointment needed.
           </p>
+          <WhatsAppQr className="mt-8" />
         </div>
         <div>
           <form

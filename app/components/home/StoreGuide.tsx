@@ -2,6 +2,7 @@ import Image from "next/image";
 import { STORE_GUIDE, type ContactChannel } from "../../config/store-guide";
 import { DirectionsLink } from "../shared/DirectionsLink";
 import { SocialIcon } from "../shared/SocialIcon";
+import { WhatsAppQr } from "../shared/WhatsAppQr";
 
 const contactClass: Record<ContactChannel, string> = {
   Instagram:
@@ -149,6 +150,8 @@ export function StoreGuide() {
                   ))}
                 </div>
               ) : null}
+
+              <WhatsAppQr className="mt-6" />
 
               {store.description ? (
                 <p className="mt-8 text-left text-[14px] leading-relaxed text-white/85 md:text-[16px]">

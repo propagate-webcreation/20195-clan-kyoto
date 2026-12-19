@@ -3,6 +3,7 @@ import { NAVIGATION } from "../../config/studios";
 import { STORE_GUIDE } from "../../config/store-guide";
 import { DirectionsLink } from "./DirectionsLink";
 import { SocialIcon } from "./SocialIcon";
+import { WhatsAppQr } from "./WhatsAppQr";
 
 export function SiteFooter() {
   return (
@@ -48,6 +49,7 @@ export function SiteFooter() {
         </div>
         <div className="col-span-2 sm:col-span-1 lg:col-span-4">
           <p className="eyebrow text-white/45 mb-5">— Reach us</p>
+          <WhatsAppQr className="mb-6" />
           <ul className="space-y-6">
             {STORE_GUIDE.map((store) => (
               <li key={store.id}>
