@@ -5,6 +5,7 @@ import { SocialIcon } from "../shared/SocialIcon";
 import { WhatsAppQr } from "../shared/WhatsAppQr";
 
 const contactClass: Record<ContactChannel, string> = {
+  Facebook: "bg-white text-black hover:opacity-90",
   Instagram:
     "bg-gradient-to-r from-[#833ab4] to-[#fd1d1d] text-white hover:opacity-90",
   LINE: "bg-[#06C755] text-white hover:opacity-90",

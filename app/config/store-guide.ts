@@ -1,6 +1,6 @@
 import { STUDIOS, WHATSAPP_URL } from "./studios";
 
-export type ContactChannel = "Instagram" | "LINE" | "WhatsApp" | "TikTok";
+export type ContactChannel = "Instagram" | "LINE" | "WhatsApp" | "TikTok" | "Facebook";
 
 export type StoreContact = {
   channel: ContactChannel;
@@ -47,6 +47,10 @@ const whatsapp: StoreContact = {
   label: "Message on WhatsApp",
 };
 
+function facebook(href: string): StoreContact {
+  return { channel: "Facebook", href, label: "Facebook" };
+}
+
 const KYOTO_MAP = "https://maps.app.goo.gl/dqEMfHR8qTAhAppv5";
 const SHINJUKU_MAP =
   "https://www.google.com/maps/search/?api=1&query=%E3%80%92160-0021%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E6%AD%8C%E8%88%9E%E4%BC%8E%E7%94%BA2%E4%B8%81%E7%9B%AE45-7%20%E5%A4%A7%E5%96%9C%E3%83%93%E3%83%AB2%E9%9A%8E";
@@ -86,6 +90,7 @@ export const STORE_GUIDE: StoreProfile[] = [
         label: "Message on Instagram",
       },
       whatsapp,
+      facebook("https://www.facebook.com/profile.php?id=61589691067002&mibextid=wwXIfr"),
     ],
     opening: "",
   },
@@ -121,6 +126,7 @@ export const STORE_GUIDE: StoreProfile[] = [
         label: "Message on Instagram",
       },
       whatsapp,
+      facebook("https://www.facebook.com/profile.php?id=61591752998735&mibextid=wwXIfr"),
     ],
     opening: "",
   },
@@ -143,7 +149,10 @@ export const STORE_GUIDE: StoreProfile[] = [
     imageAlt: "A tattoo chair and a dragon drawing in the Shibuya studio",
     photoConfirmed: true,
     logo: "/images/shibuya-logo.jpg",
-    contacts: [whatsapp],
+    contacts: [
+      whatsapp,
+      facebook("https://www.facebook.com/profile.php?id=61595103418191&mibextid=wwXIfr"),
+    ],
     opening: "",
   },
   {
@@ -177,6 +186,7 @@ export const STORE_GUIDE: StoreProfile[] = [
         href: "https://www.tiktok.com/@walkin.tattoo.shinjuku",
         label: "TikTok",
       },
+      facebook("https://www.facebook.com/share/1DDdmxHUSZ/?mibextid=wwXIfr"),
     ],
     opening: "Scheduled to open on 15 November 2026",
   },
