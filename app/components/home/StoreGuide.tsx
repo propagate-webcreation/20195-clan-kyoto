@@ -49,7 +49,7 @@ export function StoreGuide() {
             {store.photoConfirmed && store.hero ? (
               <div className="order-2 min-w-0 md:order-1">
                 <Link
-                  href={`/${store.id}`}
+                  href={`/en/${store.id}`}
                   aria-label={`${store.nav} studio page`}
                   className="relative block aspect-[4/5] w-full max-w-full"
                 >
@@ -75,7 +75,7 @@ export function StoreGuide() {
                 />
               ) : null}
               <h2 className="display text-[40px] leading-none text-white md:text-[72px]">
-                <Link href={`/${store.id}`}>
+                <Link href={`/en/${store.id}`}>
                   {store.city}
                   <span className="text-[#c8102e]">.</span>
                 </Link>
@@ -94,7 +94,7 @@ export function StoreGuide() {
                 </p>
               ) : null}
               <Link
-                href={`/${store.id}`}
+                href={`/en/${store.id}`}
                 className="btn-square mt-6 min-h-12 w-full justify-center font-bold md:w-auto"
               >
                 <ArrowRight size={20} className="shrink-0" aria-hidden />

@@ -1,10 +1,12 @@
-import { JA_PRICES, type Faq, type JaStore } from "./ja";
+import type { Faq, JaStore } from "./ja";
+import { PRICE_ROWS } from "./studios";
 
 export const SITE_ORIGIN = "https://kyoto-walkin-tattoo-studio.com";
 
 /** 確認済みの情報だけを出す。未確認の営業日・住所・電話番号・口コミは項目ごと省く。 */
-export function storeJsonLd(store: JaStore) {
+export function storeJsonLd(store: JaStore, lang: "ja" | "en" = "ja") {
   const { address, guide } = store;
+  const en = lang === "en";
   return {
     "@context": "https://schema.org",
     "@type": "TattooParlor",
@@ -12,9 +14,9 @@ export function storeJsonLd(store: JaStore) {
     name: guide.name || `WALK-IN TATTOO STUDIO JAPAN ${store.label}`,
     alternateName: `WALK-IN TATTOO STUDIO ${store.label}`,
     description: store.description,
-    url: `${SITE_ORIGIN}/${store.id}`,
+    url: `${SITE_ORIGIN}${en ? "/en" : ""}/${store.id}`,
     logo: `${SITE_ORIGIN}${guide.logo}`,
-    priceRange: `${JA_PRICES[0].price.split("〜")[0]}〜`,
+    priceRange: `${PRICE_ROWS[0].price.split(" ")[0]}${en ? "+" : "〜"}`,
     currenciesAccepted: "JPY",
     ...(address
       ? {
@@ -31,8 +33,8 @@ export function storeJsonLd(store: JaStore) {
       : {
           address: {
             "@type": "PostalAddress",
-            addressRegion: "大阪府",
-            addressLocality: "大阪市",
+            addressRegion: en ? "Osaka" : "大阪府",
+            addressLocality: en ? "Osaka" : "大阪市",
             addressCountry: "JP",
           },
         }),

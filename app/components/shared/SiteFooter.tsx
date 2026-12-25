@@ -54,7 +54,7 @@ export function SiteFooter() {
             {STORE_GUIDE.map((store) => (
               <li key={store.id}>
                 <Link
-                  href={`/${store.id}`}
+                  href={`/en/${store.id}`}
                   className="text-[14px] font-bold hover:text-[#c8102e] md:text-[16px]"
                 >
                   {store.nav}
@@ -97,7 +97,7 @@ export function SiteFooter() {
                 <p className="text-[14px] md:text-[16px]">{store.opening}</p>
               )}
               <Link
-                href={`/${store.id}`}
+                href={`/en/${store.id}`}
                 className="text-[14px] text-white/75 inline-block border-b border-white/25 pb-1 mt-4"
               >
                 Studio details

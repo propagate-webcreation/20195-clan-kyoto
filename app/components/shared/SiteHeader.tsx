@@ -5,7 +5,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { NAVIGATION } from "../../config/studios";
-import { JA_NAVIGATION, JA_PATHS } from "../../config/ja-navigation";
+import {
+  JA_NAVIGATION,
+  JA_PATHS,
+  otherLanguagePath,
+} from "../../config/ja-navigation";
 import { rememberLanguage } from "../../config/language-gate";
 
 export function SiteHeader() {
@@ -94,7 +98,7 @@ function HeaderContents({ pathname }: { pathname: string }) {
           </nav>
           <div className="flex items-center gap-4">
             <Link
-              href={ja ? "/" : "/ja"}
+              href={otherLanguagePath(pathname)}
               lang={ja ? "en" : "ja"}
               onClick={() => rememberLanguage(ja ? "en" : "ja")}
               className="inline-flex min-h-11 items-center px-1 text-[14px] font-bold text-white underline underline-offset-4 hover:text-[#c8102e]"

@@ -317,7 +317,7 @@ export function DirectContacts() {
           {STORE_GUIDE.map((s) => (
             <article key={s.id} className="border-t border-white/20 pt-6">
               <h2 className="display text-[32px] leading-none md:text-[40px]">
-                <Link href={`/${s.id}`}>
+                <Link href={`/en/${s.id}`}>
                   {s.city}
                   <span className="text-[#c8102e]">.</span>
                 </Link>

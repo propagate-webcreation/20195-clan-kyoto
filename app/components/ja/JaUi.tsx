@@ -8,10 +8,16 @@ import { SocialIcon } from "../shared/SocialIcon";
 export const JA_DISPLAY = "font-[family-name:var(--font-ja-display)]";
 
 /** 内側の div は、サイト共通の「セクションをぼかして出す」動きを日本語ページに掛けないためのもの。 */
-export function JaShell({ children }: { children: ReactNode }) {
+export function JaShell({
+  children,
+  lang = "ja",
+}: {
+  children: ReactNode;
+  lang?: "ja" | "en";
+}) {
   return (
     <div
-      lang="ja"
+      lang={lang}
       className="bg-[#f3f5f5] font-[family-name:var(--font-jp)] text-[#16233f]"
     >
       <div>{children}</div>
@@ -56,7 +62,13 @@ const CONTACT_LABEL: Record<ContactChannel, string> = {
   WhatsApp: "WhatsAppで相談する",
 };
 
-export function JaContactLinks({ contacts }: { contacts: StoreContact[] }) {
+export function JaContactLinks({
+  contacts,
+  lang = "ja",
+}: {
+  contacts: StoreContact[];
+  lang?: "ja" | "en";
+}) {
   return (
     <ul className="grid gap-3 sm:grid-cols-2">
       {contacts.map((contact) => (
@@ -68,7 +80,7 @@ export function JaContactLinks({ contacts }: { contacts: StoreContact[] }) {
             className={`flex min-h-14 w-full items-center justify-center gap-3 px-5 text-[15px] font-bold transition-opacity hover:opacity-90 ${CONTACT_STYLE[contact.channel]}`}
           >
             <SocialIcon channel={contact.channel} />
-            {CONTACT_LABEL[contact.channel]}
+            {lang === "en" ? contact.label : CONTACT_LABEL[contact.channel]}
           </a>
         </li>
       ))}
