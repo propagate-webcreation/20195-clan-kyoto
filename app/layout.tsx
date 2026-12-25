@@ -1,31 +1,31 @@
 import type { Metadata } from "next";
-import { Anton, Inter, Noto_Sans_JP } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
+import "./fonts/japanese.css";
 import "./globals.css";
 import { SiteHeader } from "./components/shared/SiteHeader";
 import { SiteFooter } from "./components/shared/SiteFooter";
+import { FooterSwitch } from "./components/shared/FooterSwitch";
+import { JaFooter } from "./components/ja/JaFooter";
+import { GATE_SCRIPT } from "./config/language-gate";
 import { SiteMotion } from "./components/animation/SiteMotion";
+
+// Fonts are self-hosted. Google Fonts intermittently answers with extension-less
+// URLs, which crashes the next/font/google loader and fails the production build.
+
 // Display sans for huge English headlines (NHA-style condensed grotesque)
-const anton = Anton({
-  subsets: ["latin"],
+const anton = localFont({
+  src: "./fonts/anton-latin.woff2",
   variable: "--font-display",
-  weight: ["400"],
+  weight: "400",
   display: "swap",
 });
 
 // Body sans for English UI / labels
-const inter = Inter({
-  subsets: ["latin"],
+const inter = localFont({
+  src: "./fonts/inter-latin-variable.woff2",
   variable: "--font-sans",
-  weight: ["300", "400", "500", "600", "700"],
-  display: "swap",
-});
-
-// Modern Japanese gothic, even-stroke
-const notoSansJP = Noto_Sans_JP({
-  subsets: ["latin"],
-  variable: "--font-jp",
-  weight: ["300", "400", "500", "700", "900"],
+  weight: "100 900",
   display: "swap",
 });
 
@@ -61,9 +61,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`scroll-auto md:scroll-smooth ${anton.variable} ${inter.variable} ${notoSansJP.variable}`}
+      suppressHydrationWarning
+      className={`scroll-auto md:scroll-smooth ${anton.variable} ${inter.variable}`}
     >
-      <body className="font-sans antialiased min-h-screen bg-[#0a0a0a] text-white selection:bg-[#c8102e] selection:text-white">
+      <body className="font-sans antialiased min-h-screen bg-[#0a0a0a] text-white selection:bg-[#c8102e] selection:text-white [html[data-gate=open]_&]:overflow-hidden">
+        <script dangerouslySetInnerHTML={{ __html: GATE_SCRIPT }} />
         <SiteMotion>
           <SiteHeader />
           <main
@@ -73,7 +75,7 @@ export default function RootLayout({
           >
             {children}
           </main>
-          <SiteFooter />
+          <FooterSwitch en={<SiteFooter />} ja={<JaFooter />} />
         </SiteMotion>
         <Script
           src="https://site-annotator.vercel.app/tracker.js"

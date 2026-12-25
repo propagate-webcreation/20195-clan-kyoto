@@ -52,6 +52,9 @@
   "overrides": {
     "simple-shadcn-cli": {
       "esbuild": ">=0.25.0"
+    },
+    "next": {
+      "postcss": "^8.5.35"
     }
   }
 }

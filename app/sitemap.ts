@@ -7,7 +7,7 @@ export const revalidate = 3600;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.SITE_ORIGIN || 'https://kyoto-walkin-tattoo-studio.com';
 
-  const routes = ["/"];
+  const routes = ["/", "/ja", "/osaka", "/kyoto", "/shibuya", "/shinjuku"];
 
   const staticEntries: MetadataRoute.Sitemap = routes.map((route) => ({
     url: `${baseUrl}${route}`,

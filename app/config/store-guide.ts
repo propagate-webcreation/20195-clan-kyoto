@@ -53,9 +53,9 @@ function facebook(href: string): StoreContact {
 
 const KYOTO_MAP = "https://maps.app.goo.gl/dqEMfHR8qTAhAppv5";
 const SHINJUKU_MAP =
-  "https://www.google.com/maps/search/?api=1&query=%E3%80%92160-0021%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E6%AD%8C%E8%88%9E%E4%BC%8E%E7%94%BA2%E4%B8%81%E7%9B%AE45-7%20%E5%A4%A7%E5%96%9C%E3%83%93%E3%83%AB2%E9%9A%8E";
+  "https://www.google.com/maps/search/?api=1&query=%E3%80%92160-0021%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E6%AD%8C%E8%88%9E%E4%BC%8E%E7%94%BA2%E4%B8%81%E7%9B%AE45-7";
 const SHIBUYA_MAP =
-  "https://www.google.com/maps/search/?api=1&query=%E3%80%92150-0002%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E6%B8%8B%E8%B0%B71%E4%B8%81%E7%9B%AE8-5%20%E3%82%B0%E3%83%AD%E3%83%BC%E3%83%AA%E3%82%A2%E5%AE%AE%E7%9B%8A%E5%9D%82403";
+  "https://www.google.com/maps/search/?api=1&query=%E3%80%92150-0002%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E6%B8%8B%E8%B0%B71%E4%B8%81%E7%9B%AE8-5%20%E3%82%B0%E3%83%AD%E3%83%BC%E3%83%AA%E3%82%A2%E5%AE%AE%E7%9B%8A%E5%9D%82";
 
 export const STORE_GUIDE: StoreProfile[] = [
   {

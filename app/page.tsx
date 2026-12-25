@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { LanguageGate } from "./components/shared/LanguageGate";
 import {
   WinterCampaign,
   isWinterCampaignActive,
@@ -19,6 +21,13 @@ import {
 import { LatestPosts } from "./components/home/LatestPosts";
 import { MOTIFS } from "./config/studios";
 import { STORE_GUIDE } from "./config/store-guide";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+    languages: { en: "/", ja: "/ja", "x-default": "/" },
+  },
+};
 
 export default async function Home({
   searchParams,
@@ -43,6 +52,7 @@ export default async function Home({
 
   return (
     <>
+      <LanguageGate />
       <Hero campaign={isWinterCampaignActive()} />
       <WinterCampaign />
       <StoreGuide />
