@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useRef, type FormEvent } from "react";
 import { MOTIFS, SIZES } from "../../config/studios";
 import { STORE_GUIDE, type StoreProfile } from "../../config/store-guide";
@@ -316,8 +317,10 @@ export function DirectContacts() {
           {STORE_GUIDE.map((s) => (
             <article key={s.id} className="border-t border-white/20 pt-6">
               <h2 className="display text-[32px] leading-none md:text-[40px]">
-                {s.city}
-                <span className="text-[#c8102e]">.</span>
+                <Link href={`/${s.id}`}>
+                  {s.city}
+                  <span className="text-[#c8102e]">.</span>
+                </Link>
               </h2>
               <p className="mt-3 text-[14px] leading-relaxed text-white/70 md:text-[16px]">
                 {s.name || s.nav}

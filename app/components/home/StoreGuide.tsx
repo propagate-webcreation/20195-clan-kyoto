@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { STORE_GUIDE, type ContactChannel } from "../../config/store-guide";
 import { DirectionsLink } from "../shared/DirectionsLink";
 import { SocialIcon } from "../shared/SocialIcon";
@@ -46,7 +48,11 @@ export function StoreGuide() {
           >
             {store.photoConfirmed && store.hero ? (
               <div className="order-2 min-w-0 md:order-1">
-                <div className="relative aspect-[4/5] w-full max-w-full">
+                <Link
+                  href={`/${store.id}`}
+                  aria-label={`${store.nav} studio page`}
+                  className="relative block aspect-[4/5] w-full max-w-full"
+                >
                   <Image
                     src={store.hero}
                     alt={store.imageAlt}
@@ -54,7 +60,7 @@ export function StoreGuide() {
                     sizes="(min-width: 768px) 50vw, 100vw"
                     className="object-cover"
                   />
-                </div>
+                </Link>
               </div>
             ) : null}
 
@@ -69,8 +75,10 @@ export function StoreGuide() {
                 />
               ) : null}
               <h2 className="display text-[40px] leading-none text-white md:text-[72px]">
-                {store.city}
-                <span className="text-[#c8102e]">.</span>
+                <Link href={`/${store.id}`}>
+                  {store.city}
+                  <span className="text-[#c8102e]">.</span>
+                </Link>
               </h2>
               <p className="mt-4 max-w-xl text-left text-[14px] leading-relaxed text-white/85 md:text-[16px]">
                 {store.summary}
@@ -85,6 +93,13 @@ export function StoreGuide() {
                   {store.opening}
                 </p>
               ) : null}
+              <Link
+                href={`/${store.id}`}
+                className="btn-square mt-6 min-h-12 w-full justify-center font-bold md:w-auto"
+              >
+                <ArrowRight size={20} className="shrink-0" aria-hidden />
+                {store.nav} studio page
+              </Link>
 
               <dl className="mt-8 border-t border-white/15">
                 {store.area ? (
